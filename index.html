@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="One-to-one Maths, Physics, Computer Science and Arabic tutoring from KS2 to A-Level and IB, online or in Coventry and Birmingham.">
+  <meta name="theme-color" content="#0b1f33">
+  <title>Karim Tutoring | Maths, Physics, Computer Science & Arabic</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f33'/%3E%3Cpath d='M17 14v36M17 32l25-18M17 32l27 19' fill='none' stroke='%23d6f25e' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink: #0b1f33;
+      --ink-2: #16324b;
+      --paper: #f7f8f3;
+      --white: #ffffff;
+      --lime: #d6f25e;
+      --lime-dark: #b8d33f;
+      --blue: #d7eaff;
+      --muted: #5d6a76;
+      --line: #d9dfdf;
+      --success: #17724b;
+      --soft-success: #e7f5ed;
+      --radius: 22px;
+      --shadow: 0 18px 50px rgba(11, 31, 51, .10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid #5f7eff; outline-offset: 3px; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+
+    .topbar {
+      background: var(--lime);
+      color: var(--ink);
+      text-align: center;
+      padding: 8px 16px;
+      font-size: .9rem;
+      font-weight: 750;
+      letter-spacing: .01em;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 248, 243, .92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(11, 31, 51, .09);
+    }
+    .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-size: 1.08rem; font-weight: 850; letter-spacing: -.02em; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; background: var(--ink); color: var(--lime); font-size: 1.2rem; font-weight: 900; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links > a { text-decoration: none; font-size: .95rem; font-weight: 650; }
+    .nav-links > a:not(.nav-cta):hover { color: #3d5b77; }
+    .nav-cta { padding: 10px 17px; border-radius: 12px; background: var(--ink); color: #fff; }
+    .menu-button { display: none; border: 0; background: transparent; padding: 7px; color: var(--ink); cursor: pointer; }
+
+    .hero { position: relative; overflow: hidden; padding: 88px 0 80px; }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      right: -250px;
+      top: -210px;
+      border-radius: 50%;
+      background: var(--blue);
+      filter: blur(1px);
+      z-index: -1;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 72px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 21px; color: var(--ink-2); font-size: .8rem; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 28px; height: 3px; border-radius: 2px; background: var(--lime-dark); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 24px; font-size: clamp(3rem, 6.1vw, 5.5rem); line-height: .98; letter-spacing: -.065em; max-width: 780px; }
+    .hero h1 span { position: relative; white-space: nowrap; }
+    .hero h1 span::after { content: ""; position: absolute; left: 2%; right: 0; bottom: 4px; height: 12px; background: var(--lime); z-index: -1; transform: rotate(-1deg); }
+    .hero-copy { max-width: 640px; margin-bottom: 32px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); }
+    .button-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-height: 50px; padding: 12px 20px; border: 1px solid transparent; border-radius: 13px; text-decoration: none; font-weight: 800; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--ink); color: #fff; box-shadow: 0 10px 24px rgba(11,31,51,.18); }
+    .button-primary:hover { background: var(--ink-2); }
+    .button-secondary { border-color: #afbac0; background: rgba(255,255,255,.45); }
+    .button-secondary:hover { background: #fff; }
+    .hero-note { margin-top: 17px; color: var(--muted); font-size: .9rem; }
+
+    .credential-card { position: relative; padding: 34px; border-radius: 28px; background: var(--ink); color: #fff; box-shadow: var(--shadow); overflow: hidden; }
+    .credential-card::after { content: "x²"; position: absolute; right: -8px; bottom: -50px; color: rgba(214,242,94,.10); font: 900 11rem/1 Georgia, serif; transform: rotate(-8deg); }
+    .credential-label { margin-bottom: 36px; color: var(--lime); font-size: .78rem; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
+    .credential-card h2 { margin-bottom: 9px; font-size: 2rem; line-height: 1.1; letter-spacing: -.035em; }
+    .credential-card > p { color: #c9d5df; }
+    .proof-list { display: grid; gap: 0; margin-top: 28px; }
+    .proof { position: relative; z-index: 1; display: grid; grid-template-columns: 62px 1fr; gap: 15px; align-items: center; padding: 17px 0; border-top: 1px solid rgba(255,255,255,.13); }
+    .proof strong { color: var(--lime); font-size: 1.65rem; line-height: 1; }
+    .proof span { color: #ecf2f6; font-size: .94rem; }
+
+    section { padding: 96px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 44px; }
+    .section-head h2 { margin-bottom: 0; max-width: 700px; font-size: clamp(2.25rem, 4vw, 3.65rem); line-height: 1.06; letter-spacing: -.052em; }
+    .section-head p { max-width: 460px; margin-bottom: 2px; color: var(--muted); }
+
+    .subjects { background: var(--white); border-block: 1px solid var(--line); }
+    .subject-grid { display: grid; grid-template-columns: 1.22fr repeat(3, .89fr); gap: 18px; }
+    .subject-card { min-height: 300px; padding: 30px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); display: flex; flex-direction: column; }
+    .subject-card.featured { color: #fff; background: var(--ink); border-color: var(--ink); }
+    .subject-code { min-height: 2.35em; display: block; color: var(--muted); font: 750 .82rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .1em; }
+    .featured .subject-code { color: var(--lime); }
+    .subject-card h3 { min-height: 2.2em; margin: 48px 0 11px; display: flex; align-items: flex-start; font-size: 1.7rem; letter-spacing: -.035em; }
+    .subject-card p { margin-bottom: 0; color: var(--muted); }
+    .featured p { color: #c9d5df; }
+
+    .method-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 52px; align-items: start; }
+    .method-intro { position: sticky; top: 110px; }
+    .method-intro h2 { font-size: clamp(2.35rem, 4vw, 3.7rem); line-height: 1.05; letter-spacing: -.052em; }
+    .method-intro p { color: var(--muted); }
+    .steps { border-top: 1px solid var(--line); }
+    .step { display: grid; grid-template-columns: 54px 1fr; gap: 22px; padding: 27px 0; border-bottom: 1px solid var(--line); }
+    .step-number { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--blue); font-weight: 900; }
+    .step h3 { margin-bottom: 5px; font-size: 1.17rem; }
+    .step p { margin-bottom: 0; color: var(--muted); }
+
+    .pricing { background: var(--ink); color: #fff; }
+    .pricing .section-head p { color: #bfcbd5; }
+    .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 26px; }
+    .price-card { padding: 24px; border-radius: 18px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.13); }
+    .price-card p { margin-bottom: 13px; color: #c1ccd5; font-size: .9rem; }
+    .price-card strong { display: block; font-size: 2rem; line-height: 1; letter-spacing: -.04em; }
+    .price-card span { color: #c1ccd5; font-size: .84rem; }
+    .package-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 50px; }
+    .package { position: relative; padding: 31px; border-radius: var(--radius); background: #fff; color: var(--ink); }
+    .package.recommended { background: var(--lime); }
+    .package-badge { position: absolute; right: 22px; top: 22px; padding: 5px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .74rem; font-weight: 850; text-transform: uppercase; letter-spacing: .08em; }
+    .package h3 { margin-bottom: 7px; font-size: 1.55rem; }
+    .package-price { margin-bottom: 20px; color: var(--muted); }
+    .recommended .package-price { color: #344219; }
+    .package ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .package li { display: grid; grid-template-columns: 20px 1fr; gap: 8px; }
+    .package li::before { content: "✓"; font-weight: 900; }
+    .pricing-note { margin: 22px 0 0; color: #c1ccd5; font-size: .91rem; }
+
+    .availability-shell { display: grid; grid-template-columns: .65fr 1.35fr; gap: 48px; align-items: start; }
+    .availability-copy h2 { margin-bottom: 15px; font-size: clamp(2.3rem, 4vw, 3.6rem); line-height: 1.06; letter-spacing: -.052em; }
+    .availability-copy > p { color: var(--muted); }
+    .key { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 25px; font-size: .9rem; }
+    .key span { display: flex; align-items: center; gap: 7px; }
+    .key i { width: 10px; height: 10px; border-radius: 50%; background: var(--success); }
+    .key .booked-key { background: #9fa9af; }
+    .schedule { display: grid; gap: 12px; }
+    .day-row { display: grid; grid-template-columns: 105px repeat(4, 1fr); gap: 8px; align-items: center; }
+    .day-name { font-weight: 850; }
+    .slot { min-height: 64px; padding: 9px 7px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #b9d8c7; border-radius: 13px; background: var(--soft-success); color: var(--success); text-align: center; text-decoration: none; font-size: .82rem; font-weight: 800; line-height: 1.35; transition: transform .15s ease, border-color .15s ease; }
+    .slot:hover { transform: translateY(-2px); border-color: var(--success); }
+    .slot small { display: block; font-size: .68rem; font-weight: 750; opacity: .78; }
+    .slot.booked { pointer-events: none; background: #eef0ef; border-color: #d9dddd; color: #8a9398; }
+    .schedule-note { margin: 19px 0 0 113px; color: var(--muted); font-size: .87rem; }
+
+    .about { background: var(--white); border-block: 1px solid var(--line); }
+    .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 66px; align-items: start; }
+    .about-title h2 { font-size: clamp(2.4rem, 4vw, 3.8rem); line-height: 1.04; letter-spacing: -.055em; }
+    .signature { color: var(--muted); font-family: Georgia, serif; font-style: italic; font-size: 1.1rem; }
+    .about-copy p { color: #40505e; font-size: 1.06rem; }
+    .about-points { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 30px; }
+    .about-point { padding: 17px; border-radius: 14px; background: var(--paper); border: 1px solid var(--line); font-weight: 750; }
+
+    .faq-list { max-width: 850px; margin-inline: auto; border-top: 1px solid var(--line); }
+    details { border-bottom: 1px solid var(--line); }
+    summary { list-style: none; display: flex; justify-content: space-between; gap: 24px; padding: 22px 2px; cursor: pointer; font-size: 1.04rem; font-weight: 800; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 1.4rem; line-height: 1; }
+    details[open] summary::after { content: "−"; }
+    details p { padding: 0 35px 22px 2px; color: var(--muted); }
+
+    .contact { padding-top: 40px; }
+    .contact-panel { position: relative; overflow: hidden; padding: clamp(38px, 7vw, 74px); border-radius: 30px; background: var(--blue); }
+    .contact-panel::after { content: "K"; position: absolute; right: 4%; bottom: -54px; font: 900 14rem/1 Georgia, serif; color: rgba(11,31,51,.06); }
+    .contact-panel h2 { position: relative; z-index: 1; max-width: 760px; margin-bottom: 15px; font-size: clamp(2.45rem, 5vw, 4.6rem); line-height: 1; letter-spacing: -.06em; }
+    .contact-panel p { position: relative; z-index: 1; max-width: 610px; color: #40576a; font-size: 1.08rem; }
+    .contact-panel .button { position: relative; z-index: 1; margin-top: 12px; }
+
+    footer { padding: 34px 0 46px; color: var(--muted); font-size: .9rem; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-row a { text-decoration: none; font-weight: 750; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .method-grid, .availability-shell, .about-grid { grid-template-columns: 1fr; gap: 42px; }
+      .credential-card { max-width: 600px; }
+      .subject-grid { grid-template-columns: 1fr 1fr; }
+      .subject-card.featured { grid-row: auto; }
+      .subject-card h3 { margin-top: 38px; }
+      .price-grid { grid-template-columns: 1fr 1fr; }
+      .method-intro { position: static; }
+      .section-head { display: block; }
+      .section-head h2 { margin-bottom: 15px; }
+      .schedule-note { margin-left: 0; }
+    }
+
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 28px, 1160px); }
+      .nav-links { position: fixed; inset: 108px 14px auto; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 12px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); box-shadow: var(--shadow); }
+      .nav-links.open { display: flex; }
+      .nav-links > a { padding: 13px; }
+      .nav-cta { margin-top: 6px; text-align: center; }
+      .menu-button { display: block; }
+      .hero { padding: 62px 0 66px; }
+      h1 { font-size: clamp(2.75rem, 14vw, 4rem); }
+      .hero h1 span { white-space: normal; }
+      section { padding: 72px 0; }
+      .subject-grid, .package-grid, .about-points { grid-template-columns: 1fr; }
+      .subject-card, .subject-card.featured { min-height: 235px; grid-row: auto; }
+      .subject-card h3 { min-height: 0; margin-top: 32px; }
+      .day-row { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+      .day-name { grid-column: 1 / -1; grid-row: auto; margin-bottom: 2px; }
+      .slot { min-height: 58px; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 520px) {
+      .topbar { font-size: .78rem; }
+      .nav { min-height: 66px; }
+      .nav-links { inset-block-start: 100px; }
+      .button-row .button { width: 100%; }
+      .credential-card { padding: 27px 23px; }
+      .price-grid { grid-template-columns: 1fr; }
+      .package-badge { position: static; display: inline-block; margin-bottom: 15px; }
+      .day-row { grid-template-columns: 1fr 1fr; padding-bottom: 13px; border-bottom: 1px solid var(--line); }
+      .day-name { grid-column: 1 / -1; grid-row: auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+    @media (max-width: 700px) {
+
+    .hero-grid > * {
+        min-width: 0;
+    }
+
+    .hero h1 {
+        font-size: clamp(1.9rem, 9.7vw, 2.6rem);
+        line-height: 1.05;
+        letter-spacing: -0.055em;
+    }
+
+    .hero-copy,
+    .hero-note {
+        width: 100%;
+        max-width: 100%;
+        overflow-wrap: break-word;
+    }
+}
+.hero-title .title-line {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    white-space: nowrap;
+}
+
+.hero-title .title-plain::after {
+    display: none;
+}
+
+@media (max-width: 700px) {
+
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .wrap {
+        width: calc(100% - 28px);
+        max-width: 1160px;
+    }
+
+    .hero-grid,
+    .subject-grid,
+    .method-grid,
+    .price-grid,
+    .package-grid,
+    .availability-shell,
+    .about-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-grid > *,
+    .subject-card,
+    .package,
+    .credential-card {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .hero-title {
+        max-width: 100%;
+        font-size: clamp(1.85rem, 9vw, 2.45rem) !important;
+        line-height: 1.05;
+        letter-spacing: -0.055em;
+    }
+
+    .hero-copy,
+    .hero-note {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+  </style>
+</head>
+<body>
+  <div class="topbar">Free 60-minute trial lesson for every new student</div>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Karim Tutoring home"><span class="brand-mark">K</span>Karim Tutoring</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#subjects">Subjects</a>
+        <a href="#approach">Approach</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#availability">Availability</a>
+        <a class="nav-cta" href="https://wa.me/447345155674?text=Hi%20Ali%2C%20I%27m%20interested%20in%20tutoring." target="_blank" rel="noopener">Inquire on WhatsApp</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">One-to-one Mathematics, Physics, Computer Science & Arabic tutoring</p>
+          <h1 class="hero-title">
+              <span class="title-line title-plain">Complex Concepts.</span>
+              <span class="title-line title-accent">Clearly Explained.</span>
+          </h1>
+          <p class="hero-copy">Personalised Mathematics, Physics, Computer Science and Arabic tutoring that simplifies difficult topics, strengthens exam technique and builds lasting confidence across A-Levels, IB, GCSE, KS3 and KS2.</p>
+          <div class="button-row">
+            <a class="button button-primary" href="https://wa.me/447345155674?text=Hi%20Ali%2C%20I%27d%20like%20to%20ask%20about%20a%20first%20lesson." target="_blank" rel="noopener">Book your free first lesson <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#availability">View available times</a>
+          </div>
+          <p class="hero-note">Online across the UK · In person in Coventry and Birmingham</p>
+        </div>
+        <aside class="credential-card" aria-label="Tutor credentials">
+          <p class="credential-label">Meet your tutor</p>
+          <h2>Ali Abbas Karim</h2>
+          <p>Second-year Mathematics Undergraduate at the University of Warwick</p>
+          <div class="proof-list">
+            <div class="proof"><strong>7/7 (A*)</strong><span>IB Higher Level Mathematics AA result</span></div>
+            <div class="proof"><strong>6/7 (A)</strong><span>IB results in Physics, Computer Science, and Arabic</span></div>
+            <div class="proof"><strong>2</strong><span>Years of one-to-one tutoring experience</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="subjects" id="subjects">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Build understanding.<br>Improve exam performance.</h2>
+          <p>Lessons are tailored to each student’s course, current level and goals, whether they need to rebuild their foundations or aim for the highest grades.</p>
+        </div>
+        <div class="subject-grid">
+          <article class="subject-card featured">
+            <span class="subject-code">01 / CORE FOCUS</span>
+            <h3>Mathematics</h3>
+            <p>Develop a clear understanding of key concepts, stronger problem-solving skills and reliable exam technique across all age groups.</p>
+          </article>
+          <article class="subject-card">
+            <span class="subject-code">02 /  SUBJECT SPECIALISM</span>
+            <h3>Physics</h3>
+            <p>Understand the ideas behind the equations, then learn how to apply them confidently in exam questions.</p>
+          </article>
+          <article class="subject-card">
+            <span class="subject-code">03 / SUBJECT SPECIALISM</span>
+            <h3>Computer Science</h3>
+            <p>Build confidence in programming, algorithms, computational thinking and the theory behind computer systems.</p>
+          </article>
+          <article class="subject-card">
+            <span class="subject-code">04 / SUBJECT SPECIALISM</span>
+            <h3>Arabic</h3>
+            <p>Develop confidence in reading, writing, grammar and comprehension through lessons adapted to the student’s level and goals.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach">
+      <div class="wrap method-grid">
+        <div class="method-intro">
+          <p class="eyebrow">The approach</p>
+          <h2>Understand.<br>Practice.<br>Develop.</h2>
+          <p>Each lesson focuses on genuine understanding, followed by carefully chosen practice that helps students become more confident and independent.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="step-number">1</span>
+            <div><h3>Identify what needs work</h3><p>We identify whether the problem is with understanding, application, confidence or exam technique.</p></div>
+          </article>
+          <article class="step">
+            <span class="step-number">2</span>
+            <div><h3>Make it click</h3><p>Difficult ideas are broken into manageable steps using explanations suited to the student’s way of learning.</p></div>
+          </article>
+          <article class="step">
+            <span class="step-number">3</span>
+            <div><h3>Practice makes perfect</h3><p>Guided examples gradually become independent exam practice, focusing on method marks, timing and common mistakes.</p></div>
+          </article>
+          <article class="step">
+            <span class="step-number">4</span>
+            <div><h3>Track progress</h3><p>Each lesson builds on the previous one, with clear priorities and areas for continued improvement.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Clear pricing,<br>matched to the level.</h2>
+          <p>Prices are for a personalised 60-minute online lesson, with no long-term commitment required. However, discounts will be available for long-term contracts.</p>
+        </div>
+        <div class="price-grid" aria-label="Online lesson prices">
+          <div class="price-card"><p>KS3 & 11+</p><strong>£25</strong><span>per hour</span></div>
+          <div class="price-card"><p>GCSE</p><strong>£30</strong><span>per hour</span></div>
+          <div class="price-card"><p>A-Level & IB</p><strong>£40</strong><span>per hour</span></div>
+        </div>
+
+        <div class="package-grid">
+          <article class="package">
+            <h3>Standard</h3>
+            <p class="package-price">Standard hourly rate</p>
+            <ul>
+              <li>Personalised one-to-one teaching</li>
+              <li>Clear explanations and guided practice</li>
+              <li>Focused exam-question preparation</li>
+              <li>Lesson summary and clear next steps</li>
+              <li>Flexible pay-as-you-go lessons</li>
+            </ul>
+          </article>
+          <article class="package recommended">
+            <span class="package-badge">Recommended for regular students</span>
+            <h3>Progress</h3>
+            <p class="package-price">Standard rate + £10 per lesson</p>
+            <ul>
+              <li>Everything in Standard</li>
+              <li>Personalised homework and mock exams</li>
+              <li>Post-lesson marking and detailed feedback</li>
+              <li>Individual progress tracking</li>
+              <li>Regular updates for parents</li>
+              <li>WhatsApp support between lessons</li>
+            </ul>
+          </article>
+        </div>
+        <p class="pricing-note">In-person lessons are available in Coventry and Birmingham with a travel supplement quoted by location. Group and intensive exam-preparation sessions are available by arrangement.</p>
+      </div>
+    </section>
+
+    <section id="availability">
+      <div class="wrap availability-shell">
+        <div class="availability-copy">
+          <p class="eyebrow">Current Availability</p>
+          <h2>Choose a time that works.</h2>
+          <p>Tap any available slot to start a WhatsApp message. Your lesson is confirmed once Ali replies.</p>
+          <div class="key" aria-label="Availability key"><span><i></i> Available</span><span><i class="booked-key"></i> Booked</span></div>
+        </div>
+        <div>
+          <div class="schedule" id="schedule" aria-label="Weekly lesson availability"></div>
+          <p class="schedule-note">Other slots may be available by arrangement. Times shown in UK time.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap about-grid">
+        <div class="about-title">
+          <p class="eyebrow">About Me</p>
+          <h2>Strong subject knowledge.<br> Clear personalised teaching.</h2>
+          <p class="signature">— Ali Abbas</p>
+        </div>
+        <div class="about-copy">
+          <p>I’m Ali, a second-year Mathematics student at the University of Warwick with a Grade 7 in IB Higher Level Mathematics Analysis and Approaches, and over two years of tutoring experience. I understand that achieving strong results requires more than memorising notes - it requires genuine understanding, effective practice and the confidence to approach unfamiliar questions.</p>
+          <p>My lessons combine clear, patient explanations with focused exam preparation. I encourage students to ask questions, develop their curiosity and gradually become more independent in their learning.</p>
+          <div class="about-points">
+            <div class="about-point">All major UK Exam Boards</div>
+            <div class="about-point">A-Level and IB experience</div>
+            <div class="about-point">Online or face-to-face</div>
+            <div class="about-point">Friendly, focused teaching</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Questions parents often ask.</h2>
+        </div>
+        <div class="faq-list">
+          <details><summary>Which Exam Boards do you cover?</summary><p>I can support students following AQA, Edexcel, OCR, Cambridge and IB courses. Lessons are planned around the student's exact specification and school materials.</p></details>
+          <details><summary>How does the free first lesson work?</summary><p>Every new student receives one free 60-minute online lesson. We use it to identify current strengths, clarify goals and experience the teaching style before committing to regular lessons.</p></details>
+          <details><summary>Where do in-person lessons take place?</summary><p>Face-to-face tuition is available across Coventry and parts of Birmingham. Availability and any travel supplement are confirmed on WhatsApp before booking.</p></details>
+          <details><summary>Can parents receive progress updates?</summary><p>Yes. The Progress package includes regular parent updates, a simple progress tracker, marked homework and clear priorities for the next stage.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="contact-panel">
+          <h2>Let’s find the right starting point.</h2>
+          <p>Send the student's year group, subject and the main topic they need help with. Ali will reply personally to discuss the right starting point. For students under 18, a parent or guardian should make the first enquiry.</p>
+          <a class="button button-primary" href="https://wa.me/447345155674?text=Hi%20Ali%2C%20I%27m%20looking%20for%20tutoring.%20The%20student%27s%20year%20group%20is%3A%20___%2C%20subject%3A%20___%2C%20and%20they%20need%20help%20with%3A%20___" target="_blank" rel="noopener">Start a WhatsApp enquiry <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>© <span id="year"></span> Karim Tutoring. Led by Ali Abbas Karim.</span>
+      <a href="https://wa.me/447345155674" target="_blank" rel="noopener">WhatsApp: +44 7345 155674</a>
+    </div>
+  </footer>
+
+  <script>
+    // EDIT AVAILABILITY HERE: change "available" to "booked" for any reserved slot.
+    const weeklyAvailability = {
+      Sunday:    ["available", "available", "available", "available"],
+      Monday:    ["available", "available", "available", "available"],
+      Tuesday:   ["available", "available", "available", "available"],
+      Wednesday: ["booked", "available", "available", "available"],
+      Thursday:  ["available", "available", "available", "available"],
+      Friday:    ["available", "available", "available", "available"]
+    };
+    const times = ["4-5pm", "5–6pm", "6–7pm", "7–8pm"];
+    const schedule = document.getElementById("schedule");
+
+    Object.entries(weeklyAvailability).forEach(([day, states]) => {
+      const row = document.createElement("div");
+      row.className = "day-row";
+      const label = document.createElement("div");
+      label.className = "day-name";
+      label.textContent = day;
+      row.appendChild(label);
+
+      states.forEach((state, index) => {
+        const isAvailable = state === "available";
+        const slot = document.createElement(isAvailable ? "a" : "span");
+        slot.className = `slot ${isAvailable ? "" : "booked"}`.trim();
+        slot.innerHTML = `${times[index]}<small>${isAvailable ? "Available" : "Booked"}</small>`;
+        if (isAvailable) {
+          const message = `Hi Ali, I'd like to ask about the ${day} ${times[index]} tutoring slot.`;
+          slot.href = `https://wa.me/447345155674?text=${encodeURIComponent(message)}`;
+          slot.target = "_blank";
+          slot.rel = "noopener";
+          slot.setAttribute("aria-label", `${day} ${times[index]}, available. Ask on WhatsApp.`);
+        }
+        row.appendChild(slot);
+      });
+      schedule.appendChild(row);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const menuButton = document.querySelector(".menu-button");
+    const navLinks = document.getElementById("nav-links");
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+      document.body.classList.toggle("menu-open", isOpen);
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("menu-open");
+    }));
+  </script>
+</body>
+</html>
