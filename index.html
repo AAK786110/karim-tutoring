@@ -150,21 +150,11 @@
     .package li::before { content: "✓"; font-weight: 900; }
     .pricing-note { margin: 22px 0 0; color: #c1ccd5; font-size: .91rem; }
 
-    .availability-shell { display: grid; grid-template-columns: .65fr 1.35fr; gap: 48px; align-items: start; }
-    .availability-copy h2 { margin-bottom: 15px; font-size: clamp(2.3rem, 4vw, 3.6rem); line-height: 1.06; letter-spacing: -.052em; }
-    .availability-copy > p { color: var(--muted); }
-    .key { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 25px; font-size: .9rem; }
-    .key span { display: flex; align-items: center; gap: 7px; }
-    .key i { width: 10px; height: 10px; border-radius: 50%; background: var(--success); }
-    .key .booked-key { background: #9fa9af; }
-    .schedule { display: grid; gap: 12px; }
-    .day-row { display: grid; grid-template-columns: 105px repeat(4, 1fr); gap: 8px; align-items: center; }
-    .day-name { font-weight: 850; }
-    .slot { min-height: 64px; padding: 9px 7px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #b9d8c7; border-radius: 13px; background: var(--soft-success); color: var(--success); text-align: center; text-decoration: none; font-size: .82rem; font-weight: 800; line-height: 1.35; transition: transform .15s ease, border-color .15s ease; }
-    .slot:hover { transform: translateY(-2px); border-color: var(--success); }
-    .slot small { display: block; font-size: .68rem; font-weight: 750; opacity: .78; }
-    .slot.booked { pointer-events: none; background: #eef0ef; border-color: #d9dddd; color: #8a9398; }
-    .schedule-note { margin: 19px 0 0 113px; color: var(--muted); font-size: .87rem; }
+    .flexibility { background: var(--white); border-bottom: 1px solid var(--line); }
+    .flexibility-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 42px; align-items: end; padding: clamp(32px, 5vw, 56px); border-radius: var(--radius); background: var(--blue); }
+    .flexibility-panel h2 { max-width: 720px; margin-bottom: 15px; font-size: clamp(2.3rem, 4vw, 3.6rem); line-height: 1.06; letter-spacing: -.052em; }
+    .flexibility-panel p:not(.eyebrow) { max-width: 720px; margin-bottom: 0; color: #40576a; font-size: 1.05rem; }
+    .flexibility-panel .button { white-space: nowrap; }
 
     .about { background: var(--white); border-block: 1px solid var(--line); }
     .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 66px; align-items: start; }
@@ -194,7 +184,7 @@
     .footer-row a { text-decoration: none; font-weight: 750; }
 
     @media (max-width: 900px) {
-      .hero-grid, .method-grid, .availability-shell, .about-grid { grid-template-columns: 1fr; gap: 42px; }
+      .hero-grid, .method-grid, .about-grid { grid-template-columns: 1fr; gap: 42px; }
       .credential-card { max-width: 600px; }
       .subject-grid { grid-template-columns: 1fr 1fr; }
       .subject-card.featured { grid-row: auto; }
@@ -203,7 +193,6 @@
       .method-intro { position: static; }
       .section-head { display: block; }
       .section-head h2 { margin-bottom: 15px; }
-      .schedule-note { margin-left: 0; }
     }
 
     @media (max-width: 700px) {
@@ -220,9 +209,8 @@
       .subject-grid, .package-grid, .about-points { grid-template-columns: 1fr; }
       .subject-card, .subject-card.featured { min-height: 235px; grid-row: auto; }
       .subject-card h3 { min-height: 0; margin-top: 32px; }
-      .day-row { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-      .day-name { grid-column: 1 / -1; grid-row: auto; margin-bottom: 2px; }
-      .slot { min-height: 58px; }
+      .flexibility-panel { grid-template-columns: 1fr; align-items: start; gap: 28px; }
+      .flexibility-panel .button { width: 100%; }
       .footer-row { align-items: flex-start; flex-direction: column; }
     }
 
@@ -234,8 +222,6 @@
       .credential-card { padding: 27px 23px; }
       .price-grid { grid-template-columns: 1fr; }
       .package-badge { position: static; display: inline-block; margin-bottom: 15px; }
-      .day-row { grid-template-columns: 1fr 1fr; padding-bottom: 13px; border-bottom: 1px solid var(--line); }
-      .day-name { grid-column: 1 / -1; grid-row: auto; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -291,7 +277,6 @@
     .method-grid,
     .price-grid,
     .package-grid,
-    .availability-shell,
     .about-grid {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -320,7 +305,7 @@
   </style>
 </head>
 <body>
-  <div class="topbar">Free 60-minute trial lesson for every new student</div>
+  <div class="topbar">Free 30-minute trial lesson for every new student</div>
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main navigation">
       <a class="brand" href="#top" aria-label="Karim Tutoring home"><span class="brand-mark">K</span>Karim Tutoring</a>
@@ -331,7 +316,7 @@
         <a href="#subjects">Subjects</a>
         <a href="#approach">Approach</a>
         <a href="#pricing">Pricing</a>
-        <a href="#availability">Availability</a>
+        <a href="#scheduling">Scheduling</a>
         <a class="nav-cta" href="https://wa.me/447345155674?text=Hi%20Ali%2C%20I%27m%20interested%20in%20tutoring." target="_blank" rel="noopener">Inquire on WhatsApp</a>
       </div>
     </nav>
@@ -349,14 +334,14 @@
           <p class="hero-copy">Personalised Mathematics, Physics, Computer Science and Arabic tutoring that simplifies difficult topics, strengthens exam technique and builds lasting confidence across A-Levels, IB, GCSE, KS3 and KS2.</p>
           <div class="button-row">
             <a class="button button-primary" href="https://wa.me/447345155674?text=Hi%20Ali%2C%20I%27d%20like%20to%20ask%20about%20a%20first%20lesson." target="_blank" rel="noopener">Book your free first lesson <span aria-hidden="true">↗</span></a>
-            <a class="button button-secondary" href="#availability">View available times</a>
+            <a class="button button-secondary" href="#scheduling">Discuss lesson times</a>
           </div>
           <p class="hero-note">Online across the UK · In person in Coventry and Birmingham</p>
         </div>
         <aside class="credential-card" aria-label="Tutor credentials">
           <p class="credential-label">Meet your tutor</p>
           <h2>Ali Abbas Karim</h2>
-          <p>Second-year Mathematics Undergraduate at the University of Warwick</p>
+          <p>Second Year Mathematics Student at the University of Warwick</p>
           <div class="proof-list">
             <div class="proof"><strong>7/7 (A*)</strong><span>IB Higher Level Mathematics AA result</span></div>
             <div class="proof"><strong>6/7 (A)</strong><span>IB results in Physics, Computer Science, and Arabic</span></div>
@@ -467,17 +452,15 @@
       </div>
     </section>
 
-    <section id="availability">
-      <div class="wrap availability-shell">
-        <div class="availability-copy">
-          <p class="eyebrow">Current Availability</p>
-          <h2>Choose a time that works.</h2>
-          <p>Tap any available slot to start a WhatsApp message. Your lesson is confirmed once Ali replies.</p>
-          <div class="key" aria-label="Availability key"><span><i></i> Available</span><span><i class="booked-key"></i> Booked</span></div>
-        </div>
-        <div>
-          <div class="schedule" id="schedule" aria-label="Weekly lesson availability"></div>
-          <p class="schedule-note">Other slots may be available by arrangement. Times shown in UK time.</p>
+    <section class="flexibility" id="scheduling">
+      <div class="wrap">
+        <div class="flexibility-panel">
+          <div>
+            <p class="eyebrow">Flexible scheduling</p>
+            <h2>Let’s find a time that works.</h2>
+            <p>Lesson times are arranged individually around each student’s timetable and my university schedule. Message me on WhatsApp and we’ll find a suitable time.</p>
+          </div>
+          <a class="button button-primary" href="https://wa.me/447345155674?text=Hi%20Ali%2C%20I%27d%20like%20to%20ask%20about%20lesson%20times." target="_blank" rel="noopener">Discuss lesson times <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -535,43 +518,6 @@
   </footer>
 
   <script>
-    // EDIT AVAILABILITY HERE: change "available" to "booked" for any reserved slot.
-    const weeklyAvailability = {
-      Sunday:    ["available", "available", "available", "available"],
-      Monday:    ["available", "available", "available", "available"],
-      Tuesday:   ["available", "available", "available", "available"],
-      Wednesday: ["booked", "available", "available", "available"],
-      Thursday:  ["available", "available", "available", "available"],
-      Friday:    ["available", "available", "available", "available"]
-    };
-    const times = ["4-5pm", "5–6pm", "6–7pm", "7–8pm"];
-    const schedule = document.getElementById("schedule");
-
-    Object.entries(weeklyAvailability).forEach(([day, states]) => {
-      const row = document.createElement("div");
-      row.className = "day-row";
-      const label = document.createElement("div");
-      label.className = "day-name";
-      label.textContent = day;
-      row.appendChild(label);
-
-      states.forEach((state, index) => {
-        const isAvailable = state === "available";
-        const slot = document.createElement(isAvailable ? "a" : "span");
-        slot.className = `slot ${isAvailable ? "" : "booked"}`.trim();
-        slot.innerHTML = `${times[index]}<small>${isAvailable ? "Available" : "Booked"}</small>`;
-        if (isAvailable) {
-          const message = `Hi Ali, I'd like to ask about the ${day} ${times[index]} tutoring slot.`;
-          slot.href = `https://wa.me/447345155674?text=${encodeURIComponent(message)}`;
-          slot.target = "_blank";
-          slot.rel = "noopener";
-          slot.setAttribute("aria-label", `${day} ${times[index]}, available. Ask on WhatsApp.`);
-        }
-        row.appendChild(slot);
-      });
-      schedule.appendChild(row);
-    });
-
     document.getElementById("year").textContent = new Date().getFullYear();
     const menuButton = document.querySelector(".menu-button");
     const navLinks = document.getElementById("nav-links");
