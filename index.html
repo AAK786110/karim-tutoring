@@ -3,9 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="One-to-one Maths, Physics, Computer Science and Arabic tutoring from KS2 to A-Level and IB, online or in Coventry and Birmingham.">
+  <meta name="description" content="Personalized one-on-one Mathematics, Physics, Computer Science and Arabic tutoring from KS2 to A-Level and IB, available online worldwide and in person in Coventry and Birmingham.">
   <meta name="theme-color" content="#0b1f33">
-  <title>Karim Tutoring | Maths, Physics, Computer Science & Arabic</title>
+  <title>Karim Tutoring | Math, Physics, Computer Science & Arabic</title>
+  <link rel="canonical" href="https://learn.karimtutoring.workers.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Karim Tutoring">
+  <meta property="og:title" content="Karim Tutoring | Mathematics, Physics, Computer Science & Arabic">
+  <meta property="og:description" content="Personalized one-on-one tutoring available online worldwide and in person in Coventry and Birmingham.">
+  <meta property="og:url" content="https://learn.karimtutoring.workers.dev/">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f33'/%3E%3Cpath d='M17 14v36M17 32l25-18M17 32l27 19' fill='none' stroke='%23d6f25e' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <style>
     :root {
@@ -183,6 +190,14 @@
     .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
     .footer-row a { text-decoration: none; font-weight: 750; }
 
+    .hero-title .title-line {
+      display: block;
+      width: max-content;
+      max-width: 100%;
+      white-space: nowrap;
+    }
+    .hero-title .title-plain::after { display: none; }
+
     @media (max-width: 900px) {
       .hero-grid, .method-grid, .about-grid { grid-template-columns: 1fr; gap: 42px; }
       .credential-card { max-width: 600px; }
@@ -196,17 +211,20 @@
     }
 
     @media (max-width: 700px) {
-      .wrap { width: min(100% - 28px, 1160px); }
+      html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+      .wrap { width: calc(100% - 28px); max-width: 1160px; }
       .nav-links { position: fixed; inset: 108px 14px auto; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 12px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); box-shadow: var(--shadow); }
       .nav-links.open { display: flex; }
       .nav-links > a { padding: 13px; }
       .nav-cta { margin-top: 6px; text-align: center; }
       .menu-button { display: block; }
       .hero { padding: 62px 0 66px; }
-      h1 { font-size: clamp(2.75rem, 14vw, 4rem); }
-      .hero h1 span { white-space: normal; }
+      .hero-grid, .subject-grid, .method-grid, .price-grid, .package-grid, .about-grid, .about-points { grid-template-columns: minmax(0, 1fr); }
+      .hero-grid > *, .subject-card, .package, .credential-card { min-width: 0; max-width: 100%; }
+      .hero-title { max-width: 100%; font-size: clamp(1.85rem, 9vw, 2.45rem); line-height: 1.05; letter-spacing: -.055em; }
+      .hero-title .title-line { width: auto; white-space: normal; }
+      .hero-copy, .hero-note { width: 100%; max-width: 100%; overflow-wrap: break-word; }
       section { padding: 72px 0; }
-      .subject-grid, .package-grid, .about-points { grid-template-columns: 1fr; }
       .subject-card, .subject-card.featured { min-height: 235px; grid-row: auto; }
       .subject-card h3 { min-height: 0; margin-top: 32px; }
       .flexibility-panel { grid-template-columns: 1fr; align-items: start; gap: 28px; }
@@ -228,80 +246,6 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; }
     }
-    @media (max-width: 700px) {
-
-    .hero-grid > * {
-        min-width: 0;
-    }
-
-    .hero h1 {
-        font-size: clamp(1.9rem, 9.7vw, 2.6rem);
-        line-height: 1.05;
-        letter-spacing: -0.055em;
-    }
-
-    .hero-copy,
-    .hero-note {
-        width: 100%;
-        max-width: 100%;
-        overflow-wrap: break-word;
-    }
-}
-.hero-title .title-line {
-    display: block;
-    width: max-content;
-    max-width: 100%;
-    white-space: nowrap;
-}
-
-.hero-title .title-plain::after {
-    display: none;
-}
-
-@media (max-width: 700px) {
-
-    html,
-    body {
-        width: 100%;
-        max-width: 100%;
-        overflow-x: hidden;
-    }
-
-    .wrap {
-        width: calc(100% - 28px);
-        max-width: 1160px;
-    }
-
-    .hero-grid,
-    .subject-grid,
-    .method-grid,
-    .price-grid,
-    .package-grid,
-    .about-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .hero-grid > *,
-    .subject-card,
-    .package,
-    .credential-card {
-        min-width: 0;
-        max-width: 100%;
-    }
-
-    .hero-title {
-        max-width: 100%;
-        font-size: clamp(1.85rem, 9vw, 2.45rem) !important;
-        line-height: 1.05;
-        letter-spacing: -0.055em;
-    }
-
-    .hero-copy,
-    .hero-note {
-        width: 100%;
-        max-width: 100%;
-    }
-}
   </style>
 </head>
 <body>
@@ -326,26 +270,26 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <p class="eyebrow">One-to-one Mathematics, Physics, Computer Science & Arabic tutoring</p>
+          <p class="eyebrow">One-on-one Mathematics, Physics, Computer Science & Arabic tutoring</p>
           <h1 class="hero-title">
               <span class="title-line title-plain">Complex Concepts.</span>
               <span class="title-line title-accent">Clearly Explained.</span>
           </h1>
-          <p class="hero-copy">Personalised Mathematics, Physics, Computer Science and Arabic tutoring that simplifies difficult topics, strengthens exam technique and builds lasting confidence across A-Levels, IB, GCSE, KS3 and KS2.</p>
+          <p class="hero-copy">Personalized Mathematics, Physics, Computer Science and Arabic tutoring that simplifies difficult topics, strengthens exam technique and builds lasting confidence across A-Level, IB, GCSE, KS3 and KS2.</p>
           <div class="button-row">
-            <a class="button button-primary" href="https://wa.me/447345155674?text=Hi%20Ali%2C%20I%27d%20like%20to%20ask%20about%20a%20first%20lesson." target="_blank" rel="noopener">Book your free first lesson <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="https://wa.me/447345155674?text=Hi%20Ali%2C%20I%27d%20like%20to%20ask%20about%20the%20free%2030-minute%20trial." target="_blank" rel="noopener">Book your free 30-minute trial <span aria-hidden="true">↗</span></a>
             <a class="button button-secondary" href="#scheduling">Discuss lesson times</a>
           </div>
-          <p class="hero-note">Online across the UK · In person in Coventry and Birmingham</p>
+          <p class="hero-note">Online worldwide · In person in Coventry and Birmingham</p>
         </div>
         <aside class="credential-card" aria-label="Tutor credentials">
           <p class="credential-label">Meet your tutor</p>
           <h2>Ali Abbas Karim</h2>
-          <p>Second Year Mathematics Student at the University of Warwick</p>
+          <p>Second-year Mathematics student at the University of Warwick</p>
           <div class="proof-list">
-            <div class="proof"><strong>7/7 (A*)</strong><span>IB Higher Level Mathematics AA result</span></div>
-            <div class="proof"><strong>6/7 (A)</strong><span>IB results in Physics, Computer Science, and Arabic</span></div>
-            <div class="proof"><strong>2</strong><span>Years of one-to-one tutoring experience</span></div>
+            <div class="proof"><strong>7/7</strong><span>IB Mathematics: Analysis and Approaches Higher Level result (approximately A* equivalent)</span></div>
+            <div class="proof"><strong>6/7</strong><span>IB results in Physics, Computer Science and Arabic (approximately A equivalent)</span></div>
+            <div class="proof"><strong>2</strong><span>Years of one-on-one tutoring experience</span></div>
           </div>
         </aside>
       </div>
@@ -364,7 +308,7 @@
             <p>Develop a clear understanding of key concepts, stronger problem-solving skills and reliable exam technique across all age groups.</p>
           </article>
           <article class="subject-card">
-            <span class="subject-code">02 /  SUBJECT SPECIALISM</span>
+            <span class="subject-code">02 / SUBJECT SPECIALISM</span>
             <h3>Physics</h3>
             <p>Understand the ideas behind the equations, then learn how to apply them confidently in exam questions.</p>
           </article>
@@ -392,7 +336,7 @@
         <div class="steps">
           <article class="step">
             <span class="step-number">1</span>
-            <div><h3>Identify what needs work</h3><p>We identify whether the problem is with understanding, application, confidence or exam technique.</p></div>
+            <div><h3>Identify what needs work</h3><p>We establish whether the student needs support with understanding, application, confidence or exam technique.</p></div>
           </article>
           <article class="step">
             <span class="step-number">2</span>
@@ -400,7 +344,7 @@
           </article>
           <article class="step">
             <span class="step-number">3</span>
-            <div><h3>Practice makes perfect</h3><p>Guided examples gradually become independent exam practice, focusing on method marks, timing and common mistakes.</p></div>
+            <div><h3>Apply it independently</h3><p>Guided examples gradually develop into independent exam practice, with attention to method marks, timing and common mistakes.</p></div>
           </article>
           <article class="step">
             <span class="step-number">4</span>
@@ -414,7 +358,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Clear pricing,<br>matched to the level.</h2>
-          <p>Prices are for a personalised 60-minute online lesson, with no long-term commitment required. However, discounts will be available for long-term contracts.</p>
+          <p>Prices are for a personalized 60-minute online lesson, with no long-term commitment required.</p>
         </div>
         <div class="price-grid" aria-label="Online lesson prices">
           <div class="price-card"><p>KS3 & 11+</p><strong>£25</strong><span>per hour</span></div>
@@ -427,7 +371,7 @@
             <h3>Standard</h3>
             <p class="package-price">Standard hourly rate</p>
             <ul>
-              <li>Personalised one-to-one teaching</li>
+              <li>Personalized one-on-one teaching</li>
               <li>Clear explanations and guided practice</li>
               <li>Focused exam-question preparation</li>
               <li>Lesson summary and clear next steps</li>
@@ -440,15 +384,15 @@
             <p class="package-price">Standard rate + £10 per lesson</p>
             <ul>
               <li>Everything in Standard</li>
-              <li>Personalised homework and mock exams</li>
-              <li>Post-lesson marking and detailed feedback</li>
+              <li>Personalized homework and mock exams</li>
+              <li>Post-lesson grading and detailed feedback</li>
               <li>Individual progress tracking</li>
               <li>Regular updates for parents</li>
               <li>WhatsApp support between lessons</li>
             </ul>
           </article>
         </div>
-        <p class="pricing-note">In-person lessons are available in Coventry and Birmingham with a travel supplement quoted by location. Group and intensive exam-preparation sessions are available by arrangement.</p>
+        <p class="pricing-note">In-person lessons are available in Coventry and Birmingham, with a travel fee quoted by location. Group and intensive exam-preparation sessions are available by arrangement.</p>
       </div>
     </section>
 
@@ -458,7 +402,7 @@
           <div>
             <p class="eyebrow">Flexible scheduling</p>
             <h2>Let’s find a time that works.</h2>
-            <p>Lesson times are arranged individually around each student’s timetable and my university schedule. Message me on WhatsApp and we’ll find a suitable time.</p>
+            <p>Online lessons are available worldwide. Times are arranged individually around each student’s time zone, school schedule and my university schedule. Message me on WhatsApp and we’ll find a suitable time.</p>
           </div>
           <a class="button button-primary" href="https://wa.me/447345155674?text=Hi%20Ali%2C%20I%27d%20like%20to%20ask%20about%20lesson%20times." target="_blank" rel="noopener">Discuss lesson times <span aria-hidden="true">↗</span></a>
         </div>
@@ -469,16 +413,16 @@
       <div class="wrap about-grid">
         <div class="about-title">
           <p class="eyebrow">About Me</p>
-          <h2>Strong subject knowledge.<br> Clear personalised teaching.</h2>
+          <h2>Strong subject knowledge.<br> Clear personalized teaching.</h2>
           <p class="signature">— Ali Abbas</p>
         </div>
         <div class="about-copy">
-          <p>I’m Ali, a second-year Mathematics student at the University of Warwick with a Grade 7 in IB Higher Level Mathematics Analysis and Approaches, and over two years of tutoring experience. I understand that achieving strong results requires more than memorising notes - it requires genuine understanding, effective practice and the confidence to approach unfamiliar questions.</p>
+          <p>I’m Ali, a second-year Mathematics student at the University of Warwick with a Grade 7 in IB Mathematics: Analysis and Approaches Higher Level, and over two years of tutoring experience. I understand that achieving strong results requires more than memorizing notes; it requires genuine understanding, effective practice and the confidence to approach unfamiliar questions.</p>
           <p>My lessons combine clear, patient explanations with focused exam preparation. I encourage students to ask questions, develop their curiosity and gradually become more independent in their learning.</p>
           <div class="about-points">
-            <div class="about-point">All major UK Exam Boards</div>
+            <div class="about-point">UK and international curricula</div>
             <div class="about-point">A-Level and IB experience</div>
-            <div class="about-point">Online or face-to-face</div>
+            <div class="about-point">Online worldwide or face-to-face</div>
             <div class="about-point">Friendly, focused teaching</div>
           </div>
         </div>
@@ -491,10 +435,10 @@
           <h2>Questions parents often ask.</h2>
         </div>
         <div class="faq-list">
-          <details><summary>Which Exam Boards do you cover?</summary><p>I can support students following AQA, Edexcel, OCR, Cambridge and IB courses. Lessons are planned around the student's exact specification and school materials.</p></details>
-          <details><summary>How does the free first lesson work?</summary><p>Every new student receives one free 60-minute online lesson. We use it to identify current strengths, clarify goals and experience the teaching style before committing to regular lessons.</p></details>
-          <details><summary>Where do in-person lessons take place?</summary><p>Face-to-face tuition is available across Coventry and parts of Birmingham. Availability and any travel supplement are confirmed on WhatsApp before booking.</p></details>
-          <details><summary>Can parents receive progress updates?</summary><p>Yes. The Progress package includes regular parent updates, a simple progress tracker, marked homework and clear priorities for the next stage.</p></details>
+          <details><summary>Which curricula and exam boards do you cover?</summary><p>I support students following AQA, Edexcel, OCR, Cambridge and IB courses. Lessons are planned around each student’s exact curriculum, specification and school materials.</p></details>
+          <details><summary>How does the free trial work?</summary><p>Every new student receives a free 30-minute online trial. We use it to discuss the student’s goals, identify their current strengths and areas for improvement, and experience my teaching style before arranging regular lessons.</p></details>
+          <details><summary>Where do in-person lessons take place?</summary><p>Face-to-face tutoring is available across Coventry and parts of Birmingham. Availability and any travel fee are confirmed on WhatsApp before booking.</p></details>
+          <details><summary>Can parents receive progress updates?</summary><p>Yes. The Progress package includes regular parent updates, a simple progress tracker, graded homework and clear priorities for the next stage.</p></details>
         </div>
       </div>
     </section>
@@ -503,8 +447,8 @@
       <div class="wrap">
         <div class="contact-panel">
           <h2>Let’s find the right starting point.</h2>
-          <p>Send the student's year group, subject and the main topic they need help with. Ali will reply personally to discuss the right starting point. For students under 18, a parent or guardian should make the first enquiry.</p>
-          <a class="button button-primary" href="https://wa.me/447345155674?text=Hi%20Ali%2C%20I%27m%20looking%20for%20tutoring.%20The%20student%27s%20year%20group%20is%3A%20___%2C%20subject%3A%20___%2C%20and%20they%20need%20help%20with%3A%20___" target="_blank" rel="noopener">Start a WhatsApp enquiry <span aria-hidden="true">↗</span></a>
+          <p>Send me the student’s grade or year level, subject and the main topics they need help with. I’ll reply personally to discuss their goals and the right starting point. For students under 18, a parent or guardian will need to confirm the arrangements before the first lesson.</p>
+          <a class="button button-primary" href="https://wa.me/447345155674?text=Hi%20Ali%2C%20I%27m%20looking%20for%20tutoring.%20The%20student%27s%20grade%20or%20year%20level%20is%3A%20___%2C%20subject%3A%20___%2C%20and%20they%20need%20help%20with%3A%20___" target="_blank" rel="noopener">Start a WhatsApp inquiry <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
